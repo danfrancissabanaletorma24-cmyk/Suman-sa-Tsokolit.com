@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suman sa Tsokolit — Chocolate-Dipped Sticky Rice from Catanduanes</title>
+<meta name="description" content="Soft, sticky suman wrapped in banana leaves with rich cocoa chocolate sauce. Order online for pickup or delivery in Polangui, Albay.">
+<link rel="icon" href="suman-logo.jpg" type="image/jpeg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#fbf5e9;
+    --cream-2:#f4e9d4;
+    --sand:#e8d8ba;
+    --leaf:#1e4d39;
+    --leaf-2:#2f6b50;
+    --cocoa:#3a2417;
+    --choco:#5b3320;
+    --gold:#b97a22;
+    --ink:#2a1b11;
+    --muted:#6b5a4b;
+    --white:#fffdf8;
+    --shadow:0 18px 50px rgba(58,36,23,.12);
+    --radius:22px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;
+    font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:18px;
+    line-height:1.65;
+    color:var(--ink);
+    background:var(--cream);
+  }
+  h1,h2,h3{font-family:"Fraunces",Georgia,serif;line-height:1.12;margin:0;color:var(--cocoa)}
+  h1{font-size:clamp(2.4rem,5.6vw,4.4rem);font-weight:700;letter-spacing:-.02em}
+  h2{font-size:clamp(1.8rem,3.4vw,2.8rem);font-weight:600}
+  h3{font-size:1.22rem;font-weight:600}
+  p{margin:0 0 1rem}
+  a{color:var(--leaf)}
+  img,svg{max-width:100%;display:block}
+  .wrap{width:min(1120px,92vw);margin-inline:auto}
+  .skip{position:absolute;left:-999px;top:8px;background:var(--cocoa);color:#fff;padding:10px 16px;border-radius:10px;z-index:99}
+  .skip:focus{left:8px}
+  section{padding:78px 0}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:.82rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+    color:var(--gold);margin-bottom:14px;
+  }
+  .eyebrow::before{content:"";width:26px;height:2px;background:var(--gold)}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:40;
+    background:rgba(251,245,233,.92);
+    backdrop-filter:blur(12px);
+    border-bottom:1px solid rgba(58,36,23,.08);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:14px 0}
+  .brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--cocoa)}
+  .brand-mark{width:44px;height:44px;flex:none;border-radius:50%;object-fit:cover;background:#fff;border:1px solid rgba(58,36,23,.12)}
+  .brand-name{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:1.16rem;line-height:1.1}
+  .brand-sub{font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+  .dotcom{color:var(--gold);font-size:.82em}
+  .nav-links{display:flex;gap:26px;align-items:center}
+  .nav-links a{text-decoration:none;font-weight:600;font-size:.95rem;color:var(--cocoa)}
+  .nav-links a:hover{color:var(--leaf)}
+  .nav .btn{padding:11px 20px}
+
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:9px;
+    padding:14px 26px;border-radius:999px;border:2px solid transparent;
+    font-family:inherit;font-size:1rem;font-weight:700;text-decoration:none;cursor:pointer;
+    transition:transform .15s ease, background .15s ease, color .15s ease;
+  }
+  .btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+  .btn-primary{background:var(--leaf);color:#fff}
+  .btn-primary:hover{background:#173e2e;transform:translateY(-1px)}
+  .btn-ghost{background:transparent;color:var(--cocoa);border-color:rgba(58,36,23,.25)}
+  .btn-ghost:hover{border-color:var(--cocoa);background:rgba(58,36,23,.04)}
+  .btn-light{background:var(--cream);color:var(--cocoa)}
+  .btn-block{width:100%}
+
+  /* Hero */
+  .hero{
+    position:relative;overflow:hidden;
+    background:
+      radial-gradient(900px 420px at 85% 0%, rgba(47,107,80,.13), transparent 65%),
+      radial-gradient(700px 380px at 0% 100%, rgba(185,122,34,.10), transparent 60%);
+    padding:64px 0 72px;
+  }
+  .hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:center}
+  .hero p.lead{font-size:1.14rem;color:var(--muted);max-width:32rem;margin:22px 0 30px}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:30px}
+  .price-row{display:flex;flex-wrap:wrap;gap:12px}
+  .price-chip{
+    display:flex;align-items:baseline;gap:8px;background:var(--white);
+    border:1px solid rgba(58,36,23,.12);border-radius:14px;padding:10px 16px;
+    font-size:.92rem;color:var(--muted);box-shadow:0 6px 18px rgba(58,36,23,.05)
+  }
+  .price-chip strong{font-size:1.24rem;color:var(--cocoa);font-family:"Fraunces",Georgia,serif}
+  .hero-art{position:relative}
+  .art-card{
+    background:var(--white);border-radius:32px;padding:18px;box-shadow:var(--shadow);
+    transform:rotate(1.4deg);border:1px solid rgba(58,36,23,.07)
+  }
+  .hero-logo{width:100%;aspect-ratio:1;object-fit:cover;border-radius:24px;background:#fff}
+  .art-tag{
+    position:absolute;right:6px;top:-12px;z-index:3;background:var(--leaf);color:#fff;
+    padding:9px 16px;border-radius:999px;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+    box-shadow:0 8px 20px rgba(58,36,23,.18)
+  }
+
+  /* Trust strip */
+  .strip{background:var(--cocoa);color:#f4e9d4;padding:18px 0}
+  .strip .wrap{display:flex;flex-wrap:wrap;gap:14px 38px;justify-content:center;align-items:center}
+  .strip span{display:flex;align-items:center;gap:9px;font-size:.92rem;font-weight:500}
+  .strip svg{width:18px;height:18px;flex:none}
+
+  /* Product */
+  .product-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:56px;align-items:center}
+  .product-visual{background:var(--cream-2);border-radius:var(--radius);padding:22px;position:relative}
+  .product-logo{width:100%;border-radius:16px;background:#fff}
+  .spec-list{list-style:none;padding:0;margin:24px 0 26px;display:grid;gap:12px}
+  .spec-list li{display:flex;gap:12px;align-items:flex-start}
+  .spec-list svg{width:22px;height:22px;flex:none;margin-top:3px}
+  .menu-cards{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:26px 0}
+  .menu-card{
+    background:var(--white);border:1px solid rgba(58,36,23,.12);border-radius:16px;padding:18px 20px
+  }
+  .menu-card .name{font-weight:700;color:var(--cocoa)}
+  .menu-card .desc{font-size:.88rem;color:var(--muted);margin:2px 0 10px}
+  .menu-card .amt{font-family:"Fraunces",Georgia,serif;font-size:1.55rem;font-weight:700;color:var(--leaf)}
+  .menu-card .note{font-size:.78rem;color:var(--muted)}
+  .fineprint{font-size:.86rem;color:var(--muted);background:rgba(47,107,80,.08);border-left:3px solid var(--leaf-2);padding:12px 16px;border-radius:0 10px 10px 0}
+
+  /* Steps */
+  .steps{background:var(--cream-2)}
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
+  .step{background:var(--white);border-radius:var(--radius);padding:28px;border:1px solid rgba(58,36,23,.08)}
+  .step-num{
+    width:42px;height:42px;border-radius:50%;background:var(--leaf);color:#fff;
+    display:flex;align-items:center;justify-content:center;font-weight:700;margin-bottom:16px
+  }
+  .step p{font-size:.95rem;color:var(--muted);margin:0}
+
+  /* Order + inquiry */
+  .order-section{background:var(--cream)}
+  .order-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:start}
+  .panel{
+    background:var(--white);border:1px solid rgba(58,36,23,.1);border-radius:var(--radius);
+    padding:32px;box-shadow:0 14px 40px rgba(58,36,23,.07)
+  }
+  .panel h2{font-size:clamp(1.6rem,2.5vw,2.1rem);margin-bottom:6px}
+  .panel .sub{color:var(--muted);font-size:.95rem;margin-bottom:24px}
+  fieldset{border:0;padding:0;margin:0 0 20px}
+  legend{font-weight:700;font-size:.95rem;color:var(--cocoa);margin-bottom:8px}
+  .field{margin-bottom:18px}
+  .field label{display:block;font-weight:600;font-size:.92rem;margin-bottom:6px;color:var(--cocoa)}
+  .field .hint{font-weight:400;color:var(--muted);font-size:.82rem}
+  input,select,textarea{
+    width:100%;padding:12px 14px;border-radius:11px;border:1.5px solid rgba(58,36,23,.22);
+    background:#fff;font-family:inherit;font-size:1rem;color:var(--ink);min-height:48px
+  }
+  textarea{min-height:96px;resize:vertical}
+  input:focus,select:focus,textarea:focus{outline:3px solid rgba(185,122,34,.35);border-color:var(--gold)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .choice-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .choice{
+    display:flex;gap:10px;align-items:flex-start;border:1.5px solid rgba(58,36,23,.2);
+    border-radius:12px;padding:12px 14px;cursor:pointer;background:#fff;font-size:.92rem
+  }
+  .choice:has(input:checked){border-color:var(--leaf);background:rgba(47,107,80,.07)}
+  .choice input{width:20px;height:20px;min-height:0;margin:2px 0 0;flex:none;accent-color:var(--leaf)}
+  .choice strong{display:block;color:var(--cocoa)}
+  .choice small{color:var(--muted);font-size:.8rem}
+  .total-bar{
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+    background:var(--cream);border-radius:12px;padding:14px 18px;margin:6px 0 20px
+  }
+  .total-bar span{font-weight:600;color:var(--cocoa)}
+  .total-bar strong{font-family:"Fraunces",Georgia,serif;font-size:1.7rem;color:var(--leaf)}
+
+  .confirmation{
+    display:none;margin-top:24px;border:2px solid var(--leaf-2);border-radius:16px;
+    background:rgba(47,107,80,.07);padding:24px
+  }
+  .confirmation.show{display:block}
+  .confirmation .check{width:46px;height:46px;margin-bottom:12px}
+  .confirmation h3{font-size:1.4rem;margin-bottom:4px}
+  .confirmation .order-no{
+    display:inline-block;background:var(--leaf);color:#fff;font-size:.82rem;font-weight:700;
+    letter-spacing:.08em;padding:5px 11px;border-radius:999px;margin-bottom:14px
+  }
+  .recap{list-style:none;padding:0;margin:0 0 16px;border-top:1px solid rgba(58,36,23,.15)}
+  .recap li{display:flex;justify-content:space-between;gap:20px;padding:9px 0;border-bottom:1px solid rgba(58,36,23,.1);font-size:.92rem}
+  .recap li span:first-child{color:var(--muted)}
+  .recap li span:last-child{font-weight:600;text-align:right}
+  .pay-note{background:#fff;border-radius:10px;padding:14px 16px;font-size:.9rem;border:1px dashed rgba(58,36,23,.25)}
+  .pay-note strong{color:var(--cocoa)}
+
+  .inquiry .contact-line{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+  .inquiry .contact-line svg{width:24px;height:24px;flex:none}
+  .inquiry .contact-line strong{display:block;font-size:.95rem}
+  .inquiry .contact-line span{font-size:.86rem;color:var(--muted)}
+  .success-msg{display:none;margin-top:14px;background:rgba(47,107,80,.1);border-left:3px solid var(--leaf);padding:12px 14px;border-radius:0 8px 8px 0;font-size:.92rem}
+  .success-msg.show{display:block}
+
+  /* Payment */
+  .payment{background:var(--cocoa);color:#f4e9d4}
+  .payment h2{color:#fff}
+  .payment .eyebrow{color:#e0b166}
+  .payment .eyebrow::before{background:#e0b166}
+  .payment .sub{color:#d8c7ae;max-width:42rem}
+  .pay-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:38px 0 26px}
+  .pay-card{
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);
+    border-radius:16px;padding:22px 18px;text-align:left;color:#f4e9d4;font-family:inherit;
+    font-size:1rem;cursor:pointer;transition:background .15s ease,border-color .15s ease
+  }
+  .pay-card:hover,.pay-card:focus-visible{background:rgba(255,255,255,.12);border-color:#e0b166;outline:none}
+  .pay-card .icon{width:34px;height:34px;margin-bottom:12px}
+  .pay-card strong{display:block;font-size:1rem;margin-bottom:3px}
+  .pay-card small{color:#c9b79e;font-size:.8rem;line-height:1.45;display:block}
+  .pay-card .tag{display:inline-block;margin-top:9px;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#e0b166}
+  .pay-foot{font-size:.85rem;color:#bfae96;border-top:1px solid rgba(255,255,255,.14);padding-top:18px}
+
+  /* Inclusive */
+  .inclusive-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:38px}
+  .inc-card{background:var(--white);border-radius:var(--radius);padding:28px;border:1px solid rgba(58,36,23,.08)}
+  .inc-card svg{width:34px;height:34px;margin-bottom:14px}
+  .inc-card h3{margin-bottom:6px}
+  .inc-card p{font-size:.93rem;color:var(--muted);margin:0}
+
+  /* Footer */
+  footer{background:var(--cream-2);padding:46px 0 30px;border-top:1px solid rgba(58,36,23,.1)}
+  .foot-grid{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;margin-bottom:26px}
+  .foot-grid p{font-size:.9rem;color:var(--muted);max-width:30rem;margin:10px 0 0}
+  .foot-links{display:flex;gap:24px;flex-wrap:wrap;align-items:center}
+  .foot-links a{font-size:.9rem;font-weight:600;text-decoration:none;color:var(--cocoa)}
+  .foot-bottom{border-top:1px solid rgba(58,36,23,.12);padding-top:18px;font-size:.8rem;color:var(--muted);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  @media (max-width:900px){
+    .hero-grid,.product-grid,.order-grid{grid-template-columns:1fr;gap:40px}
+    .hero-art{width:100%;max-width:520px;margin-inline:auto}
+    .steps-grid,.inclusive-grid{grid-template-columns:1fr}
+    .pay-grid{grid-template-columns:1fr 1fr}
+    .nav-links{display:none}
+  }
+  @media (max-width:560px){
+    body{font-size:17px}
+    section{padding:56px 0}
+    .panel{padding:24px}
+    .row,.choice-row,.menu-cards{grid-template-columns:1fr}
+    .pay-grid{grid-template-columns:1fr}
+    .price-row{gap:8px}
+    .hero{padding-top:38px}
+  @media (prefers-reduced-motion:reduce){
+    *{scroll-behavior:auto!important;transition:none!important}
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Suman-sa-Tsokolit.com home">
+      <img class="brand-mark" src="suman-logo.jpg" alt="">
+      <span>
+        <span class="brand-name">Suman-sa-Tsokolit<span class="dotcom">.com</span></span><br>
+        <span class="brand-sub">Polangui, Albay</span>
+      </span>
+    </a>
+    <nav class="nav-links" aria-label="Main navigation">
+      <a href="#product">The product</a>
+      <a href="#how">How to order</a>
+      <a href="#order">Order</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary" href="#order">Order now</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <div class="eyebrow">A new taste of Catanduanes</div>
+        <h1>Soft suman.<br>Rich chocolate.</h1>
+        <p class="lead">Sticky glutinous rice wrapped in banana leaves, served with a smooth cocoa chocolate dip. A familiar Filipino merienda, made a little more exciting.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#order">Order yours
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <a class="btn btn-ghost" href="#product">See the menu</a>
+        </div>
+        <div class="price-row">
+          <div class="price-chip"><strong>₱15</strong> Regular</div>
+          <div class="price-chip"><strong>₱10</strong> Student price</div>
+          <div class="price-chip">Order by <strong>10 AM</strong></div>
+        </div>
+      </div>
+      <div class="hero-art">
+        <span class="art-tag">Freshly made daily</span>
+        <div class="art-card">
+          <!-- Product mock-up: suman with chocolate sauce on a banana leaf -->
+          <img class="hero-logo" src="suman-logo.jpg" alt="Suman sa Tsokolit logo: suman with chocolate sauce on a banana leaf">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST STRIP -->
+  <div class="strip">
+    <div class="wrap">
+      <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4 10-10" stroke="#e0b166" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg> Made fresh every morning</span>
+      <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21s7-5.4 7-11a7 7 0 1 0-14 0c0 5.6 7 11 7 11Z" stroke="#e0b166" stroke-width="2"/><circle cx="12" cy="10" r="2.4" stroke="#e0b166" stroke-width="2"/></svg> Pickup or delivery in Polangui</span>
+      <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2.5" stroke="#e0b166" stroke-width="2"/><path d="M3 10h18" stroke="#e0b166" stroke-width="2"/></svg> GCash, Maya, COD, or bank transfer</span>
+      <span><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11a8 8 0 0 1 16 0v5a3 3 0 0 1-3 3h-3" stroke="#e0b166" stroke-width="2" stroke-linecap="round"/></svg> Reply within the day</span>
+    </div>
+  </div>
+
+  <!-- PRODUCT -->
+  <section id="product">
+    <div class="wrap product-grid">
+      <div class="product-visual">
+        <img class="product-logo" src="suman-logo.jpg" alt="Suman sa Tsokolit logo: suman with chocolate sauce on a banana leaf">
+      </div>
+      <div>
+        <div class="eyebrow">The product</div>
+        <h2>A classic kakanin, with a chocolate twist.</h2>
+        <p style="color:var(--muted);margin-top:16px">Our suman is made from glutinous rice and coconut milk, steamed in banana leaves until soft and chewy. Instead of the usual latik, each piece comes with a rich cocoa chocolate sauce you can pour on yourself — so every bite is as chocolatey as you like.</p>
+        <ul class="spec-list">
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4 10-10" stroke="#2f6b50" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong>Soft and chewy</strong> — steamed slowly so the rice stays moist, never dry.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4 10-10" stroke="#2f6b50" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong>Real cocoa sauce</strong> — packed separately so it stays fresh and you control the sweetness.</span>
+          </li>
+          <li>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m5 12 4 4 10-10" stroke="#2f6b50" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span><strong>Wrapped in banana leaves</strong> — the familiar aroma that makes it feel homemade.</span>
+          </li>
+        </ul>
+
+        <div class="menu-cards">
+          <div class="menu-card">
+            <div class="name">Regular</div>
+            <div class="desc">One standard piece, around 4–5 inches</div>
+            <div class="amt">₱15</div>
+            <div class="note">Good for a light merienda</div>
+          </div>
+          <div class="menu-card">
+            <div class="name">Student</div>
+            <div class="desc">Same piece, lower price for students</div>
+            <div class="amt">₱10</div>
+            <div class="note">Please show a school ID on pickup</div>
+          </div>
+        </div>
+        <p class="fineprint"><strong>Why the two prices?</strong> Students usually have a smaller daily budget, so we offer the same suman at ₱10 for them. Regular buyers pay ₱15, which covers ingredients, packaging, and delivery. No one is charged more for the same piece.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW TO ORDER -->
+  <section class="steps" id="how">
+    <div class="wrap">
+      <div class="eyebrow">Simple ordering</div>
+      <h2>From craving to merienda in three steps.</h2>
+      <div class="steps-grid">
+        <div class="step">
+          <div class="step-num">1</div>
+          <h3>Send your order</h3>
+          <p>Fill out the order form or message us. Tell us the kind, quantity, and preferred pickup or delivery time.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <h3>Get a confirmation</h3>
+          <p>We reply with your order number, total, and payment details. Orders placed by 10 AM are ready by 2 PM.</p>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <h3>Pay and enjoy</h3>
+          <p>Pay by GCash, Maya, bank transfer, or cash on delivery. Pick up at our stall or have it delivered within Polangui.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORDER + INQUIRY -->
+  <section class="order-section" id="order">
+    <div class="wrap order-grid">
+      <div class="panel">
+        <div class="eyebrow">Order form</div>
+        <h2>Place your order</h2>
+        <p class="sub">Fill this in and we will show your order summary and payment instructions right away. This is a demo store, so no real payment is collected.</p>
+
+        <form id="orderForm" novalidate>
+          <div class="row">
+            <div class="field">
+              <label for="name">Full name</label>
+              <input id="name" name="name" type="text" autocomplete="name" required placeholder="Juan Dela Cruz">
+            </div>
+            <div class="field">
+              <label for="phone">Mobile number</label>
+              <input id="phone" name="phone" type="tel" autocomplete="tel" required placeholder="09XX XXX XXXX">
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="email">Email <span class="hint">(optional)</span></label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="you@email.com">
+          </div>
+
+          <fieldset>
+            <legend>Choose your suman</legend>
+            <div class="choice-row">
+              <label class="choice">
+                <input type="radio" name="kind" value="Regular" data-price="15" checked>
+                <span><strong>Regular — ₱15</strong><small>One standard piece</small></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="kind" value="Student" data-price="10">
+                <span><strong>Student — ₱10</strong><small>School ID required on pickup</small></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="row">
+            <div class="field">
+              <label for="qty">Quantity</label>
+              <input id="qty" name="qty" type="number" min="1" max="50" value="3" required inputmode="numeric">
+            </div>
+            <div class="field">
+              <label for="when">Pickup / delivery time</label>
+              <select id="when" name="when" required>
+                <option value="Today, 2:00 PM">Today, 2:00 PM</option>
+                <option value="Today, 4:00 PM">Today, 4:00 PM</option>
+                <option value="Tomorrow, 8:00 AM">Tomorrow, 8:00 AM</option>
+                <option value="Tomorrow, 2:00 PM">Tomorrow, 2:00 PM</option>
+              </select>
+            </div>
+          </div>
+
+          <fieldset>
+            <legend>How would you like to receive it?</legend>
+            <div class="choice-row">
+              <label class="choice">
+                <input type="radio" name="receive" value="Pickup at stall" checked>
+                <span><strong>Pickup</strong><small>Polangui public market area</small></span>
+              </label>
+              <label class="choice">
+                <input type="radio" name="receive" value="Delivery">
+                <span><strong>Delivery</strong><small>Within Polangui only</small></span>
+              </label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label for="address">Delivery address <span class="hint">(leave blank for pickup)</span></label>
+            <input id="address" name="address" type="text" autocomplete="street-address" placeholder="Barangay, street, or landmark">
+          </div>
+
+          <div class="field">
+            <label for="payMethod">Payment method</label>
+            <select id="payMethod" name="payment" required>
+              <option value="GCash">GCash</option>
+              <option value="Maya">Maya</option>
+              <option value="Cash on Delivery">Cash on Delivery</option>
+              <option value="Bank transfer">Bank transfer</option>
+              <option value="Pay upon pickup">Pay upon pickup</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="notes">Notes <span class="hint">(optional — allergies, less sweet, etc.)</span></label>
+            <textarea id="notes" name="notes" placeholder="Example: please put the chocolate sauce on the side."></textarea>
+          </div>
+
+          <div class="total-bar">
+            <span>Order total</span>
+            <strong id="total">₱45</strong>
+          </div>
+
+          <button class="btn btn-primary btn-block" type="submit">Place order</button>
+          <p style="font-size:.8rem;color:var(--muted);margin:12px 0 0;text-align:center">By ordering, you agree to be contacted about this order. No payment is taken on this website.</p>
+        </form>
+
+        <div class="confirmation" id="confirmation" role="status" aria-live="polite">
+          <svg class="check" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#2f6b50"/><path d="m13 24 7 7 15-15" stroke="#fff" stroke-width="4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <h3>Order received!</h3>
+          <span class="order-no" id="orderNo">ST-0000</span>
+          <ul class="recap" id="recap"></ul>
+          <div class="pay-note" id="payNote"></div>
+        </div>
+      </div>
+
+      <aside class="panel inquiry" id="contact">
+        <div class="eyebrow">Ask us anything</div>
+        <h2>Send an inquiry</h2>
+        <p class="sub">Not ready to order? Ask about ingredients, allergens, bulk orders, or delivery. We usually reply within the day.</p>
+
+        <div class="contact-line">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.7-.8L3 21l1.9-5a8.4 8.4 0 1 1 16.1-4.5Z" stroke="#2f6b50" stroke-width="2" stroke-linejoin="round"/></svg>
+          <div><strong>Messenger</strong><span>m.me/sumanatsokolit</span></div>
+        </div>
+        <div class="contact-line">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5" stroke="#2f6b50" stroke-width="2"/><path d="m4 7 8 6 8-6" stroke="#2f6b50" stroke-width="2" stroke-linejoin="round"/></svg>
+          <div><strong>Email</strong><span>hello@sumanatsokolit.ph</span></div>
+        </div>
+        <div class="contact-line">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a12 12 0 0 0 6 6L16 13l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 4 5a2 2 0 0 1 2-2Z" stroke="#2f6b50" stroke-width="2" stroke-linejoin="round"/></svg>
+          <div><strong>Call or text</strong><span>0917 000 0000</span></div>
+        </div>
+
+        <form id="inquiryForm" novalidate>
+          <div class="field">
+            <label for="iname">Your name</label>
+            <input id="iname" name="iname" type="text" autocomplete="name" required placeholder="Your name">
+          </div>
+          <div class="field">
+            <label for="icontact">Mobile or email</label>
+            <input id="icontact" name="icontact" type="text" required placeholder="How can we reply?">
+          </div>
+          <div class="field">
+            <label for="imessage">Your question</label>
+            <textarea id="imessage" name="imessage" required placeholder="Example: Do you have a less sweet version?"></textarea>
+          </div>
+          <button class="btn btn-ghost btn-block" type="submit">Send inquiry</button>
+          <div class="success-msg" id="inquirySuccess" role="status" aria-live="polite">Thank you! Your question has been noted. For this demo, no message is actually sent — in the live store it would reach our Messenger inbox.</div>
+        </form>
+      </aside>
+    </div>
+  </section>
+
+  <!-- PAYMENT -->
+  <section class="payment" id="payment">
+    <div class="wrap">
+      <div class="eyebrow">Payment options</div>
+      <h2>Pay the way that works for you.</h2>
+      <p class="sub">Choose a method in the order form. For GCash, Maya, and bank transfer, you will receive the account details and a reference number after we confirm your order. Cash is always welcome.</p>
+      <div class="pay-grid">
+        <button class="pay-card" type="button" data-pay="GCash">
+          <svg class="icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="4" stroke="#e0b166" stroke-width="2"/><path d="M3 12h26" stroke="#e0b166" stroke-width="2"/><circle cx="9" cy="20" r="2" fill="#e0b166"/></svg>
+          <strong>GCash</strong>
+          <small>Send via GCash and keep your receipt.</small>
+          <span class="tag">E-wallet</span>
+        </button>
+        <button class="pay-card" type="button" data-pay="Maya">
+          <svg class="icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="3" y="7" width="26" height="18" rx="4" stroke="#e0b166" stroke-width="2"/><path d="M8 21V13l4 5 4-5v8" stroke="#e0b166" stroke-width="2" stroke-linejoin="round"/><path d="M21 13v8m0-8h3a4 4 0 0 1 0 8h-3" stroke="#e0b166" stroke-width="2"/></svg>
+          <strong>Maya</strong>
+          <small>Pay through your Maya wallet.</small>
+          <span class="tag">E-wallet</span>
+        </button>
+        <button class="pay-card" type="button" data-pay="Cash on Delivery">
+          <svg class="icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="2" y="10" width="20" height="13" rx="2.5" stroke="#e0b166" stroke-width="2"/><path d="M22 14h5l3 4v5h-8" stroke="#e0b166" stroke-width="2" stroke-linejoin="round"/><circle cx="9" cy="25" r="2.4" stroke="#e0b166" stroke-width="2"/><circle cx="25" cy="25" r="2.4" stroke="#e0b166" stroke-width="2"/></svg>
+          <strong>Cash on Delivery</strong>
+          <small>Pay the rider when your order arrives.</small>
+          <span class="tag">Polangui only</span>
+        </button>
+        <button class="pay-card" type="button" data-pay="Bank transfer">
+          <svg class="icon" viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M4 13 16 5l12 8" stroke="#e0b166" stroke-width="2" stroke-linejoin="round"/><path d="M7 13v12M13 13v12M19 13v12M25 13v12M4 27h24" stroke="#e0b166" stroke-width="2" stroke-linecap="round"/></svg>
+          <strong>Bank transfer</strong>
+          <small>For bulk or advance orders.</small>
+          <span class="tag">InstaPay</span>
+        </button>
+      </div>
+      <p class="pay-foot">Also accepted: <strong style="color:#f4e9d4">pay upon pickup</strong> at our stall. Payment is simulated on this demo site; no real money is collected.</p>
+    </div>
+  </section>
+
+  <!-- INCLUSIVE DESIGN -->
+  <section id="inclusive">
+    <div class="wrap">
+      <div class="eyebrow">Made for everyone</div>
+      <h2>Easy to read, easy to use.</h2>
+      <p style="color:var(--muted);max-width:44rem;margin-top:14px">We kept the store simple on purpose: clear prices, short sentences, and no confusing steps. Anyone can order, whether it is their first time buying online or their hundredth.</p>
+      <div class="inclusive-grid">
+        <div class="inc-card">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path d="M6 26V8a2 2 0 0 1 2-2h11l7 7v13a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2Z" stroke="#2f6b50" stroke-width="2"/><path d="M19 6v7h7M11 18h10M11 22h7" stroke="#2f6b50" stroke-width="2" stroke-linecap="round"/></svg>
+          <h3>Clear, plain language</h3>
+          <p>Prices, steps, and payment instructions are written in short, everyday words. No hidden fees or confusing jargon.</p>
+        </div>
+        <div class="inc-card">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="11" r="5" stroke="#2f6b50" stroke-width="2"/><path d="M6 27c0-5.5 4.5-9 10-9s10 3.5 10 9" stroke="#2f6b50" stroke-width="2" stroke-linecap="round"/><path d="M3 16h4M25 16h4" stroke="#2f6b50" stroke-width="2" stroke-linecap="round"/></svg>
+          <h3>Respectful to everyone</h3>
+          <p>Our forms and messages use gender-neutral language. We welcome students, workers, families, and anyone who enjoys Filipino snacks.</p>
+        </div>
+        <div class="inc-card">
+          <svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><circle cx="16" cy="16" r="12" stroke="#2f6b50" stroke-width="2"/><path d="M16 9v14M20 12.5c-.8-1.4-2.2-2-4-2-2.2 0-4 1.2-4 3s1.6 2.6 4 3 4 1.3 4 3-1.8 3-4 3c-1.8 0-3.2-.6-4-2" stroke="#2f6b50" stroke-width="2" stroke-linecap="round"/></svg>
+          <h3>Budget-friendly prices</h3>
+          <p>One piece is ₱15, and students pay ₱10 with a school ID. We explain what the price covers so the value is clear.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="#top" aria-label="Suman-sa-Tsokolit.com home">
+          <img class="brand-mark" src="suman-logo.jpg" alt="">
+          <span><span class="brand-name">Suman-sa-Tsokolit<span class="dotcom">.com</span></span><br><span class="brand-sub">Polangui, Albay</span></span>
+        </a>
+        <p>A student business concept from Bicol University Polangui. Soft suman, real cocoa, and a little bit of home in every bite.</p>
+      </div>
+      <div class="foot-links">
+        <a href="#product">The product</a>
+        <a href="#how">How to order</a>
+        <a href="#order">Order form</a>
+        <a href="#payment">Payment</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Suman-sa-Tsokolit.com. Demo store for an academic project.</span>
+      <span>Pickup daily · Orders by 10 AM, ready by 2 PM</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const form = document.getElementById('orderForm');
+  const qty = document.getElementById('qty');
+  const totalEl = document.getElementById('total');
+  const confirmation = document.getElementById('confirmation');
+  const recap = document.getElementById('recap');
+  const payNote = document.getElementById('payNote');
+  const orderNo = document.getElementById('orderNo');
+
+  const peso = n => '₱' + n.toLocaleString('en-PH');
+
+  function price() {
+    return Number(document.querySelector('input[name="kind"]:checked').dataset.price);
+  }
+  function total() {
+    const q = Math.max(1, Math.min(50, Number(qty.value) || 1));
+    return price() * q;
+  }
+  function updateTotal() {
+    totalEl.textContent = peso(total());
+  }
+
+  form.addEventListener('input', updateTotal);
+
+  // Clicking a payment card preselects that method in the order form.
+  document.querySelectorAll('.pay-card').forEach(card => {
+    card.addEventListener('click', () => {
+      const method = card.dataset.pay;
+      const select = document.getElementById('payMethod');
+      if ([...select.options].some(o => o.value === method)) {
+        select.value = method;
+        updateTotal();
+        document.getElementById('order').scrollIntoView({behavior:'smooth'});
+        select.focus({preventScroll:true});
+      }
+    });
+  });
+
+  const instructions = {
+    'GCash': 'Send ' + '' + 'to GCash number <strong>0917 000 0000</strong> (Suman sa Tsokolit) and keep your receipt. Your order number is your reference.',
+    'Maya': 'Send the total to Maya number <strong>0917 000 0000</strong> (Suman sa Tsokolit) and keep your receipt. Your order number is your reference.',
+    'Cash on Delivery': 'Prepare the exact amount for the rider. Delivery is available within Polangui only.',
+    'Bank transfer': 'We will send the bank account details and your reference number after confirming your order.',
+    'Pay upon pickup': 'Pay in cash at our stall when you pick up your order. Please bring your student ID if you chose the student price.'
+  };
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const data = new FormData(form);
+    const kind = data.get('kind');
+    const q = Number(data.get('qty'));
+    const amount = price() * q;
+    const receive = data.get('receive');
+    const method = data.get('payment');
+    const address = (data.get('address') || '').trim();
+    const id = 'ST-' + String(Math.floor(1000 + Math.random() * 9000));
+
+    orderNo.textContent = 'Order ' + id;
+    recap.innerHTML = [
+      ['Name', data.get('name')],
+      ['Item', kind + ' suman × ' + q],
+      ['Total', peso(amount)],
+      [receive === 'Delivery' ? 'Deliver to' : 'Pickup', receive === 'Delivery' ? (address || 'Address to be confirmed') : 'Polangui public market area'],
+      ['Time', data.get('when')],
+      ['Payment', method]
+    ].map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`).join('');
+
+    payNote.innerHTML = '<strong>Payment instructions:</strong> ' + instructions[method] +
+      '<br><br><strong>Demo notice:</strong> this order is simulated. In the live store, a confirmation would be sent to ' +
+      (data.get('phone') || 'your mobile number') + '.';
+
+    confirmation.classList.add('show');
+    confirmation.scrollIntoView({behavior:'smooth', block:'center'});
+  });
+
+  const inquiry = document.getElementById('inquiryForm');
+  inquiry.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!inquiry.checkValidity()) {
+      inquiry.reportValidity();
+      return;
+    }
+    document.getElementById('inquirySuccess').classList.add('show');
+    inquiry.reset();
+  });
+
+  updateTotal();
+</script>
+</body>
+</html>
