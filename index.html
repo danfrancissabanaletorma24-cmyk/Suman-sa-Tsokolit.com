@@ -201,6 +201,10 @@
   .recap li span:last-child{font-weight:600;text-align:right}
   .pay-note{background:#fff;border-radius:10px;padding:14px 16px;font-size:.9rem;border:1px dashed rgba(58,36,23,.25)}
   .pay-note strong{color:var(--cocoa)}
+  .notify-status{display:none;margin:16px 0 0;padding:10px 14px;border-radius:10px;font-size:.9rem}
+  .notify-status.pending{display:block;background:rgba(185,122,34,.12);color:var(--choco)}
+  .notify-status.ok{display:block;background:rgba(47,107,80,.12);color:var(--leaf)}
+  .notify-status.fail{display:block;background:rgba(160,50,30,.1);color:#8a2f1b}
 
   .inquiry .contact-line{display:flex;align-items:center;gap:14px;margin-bottom:16px}
   .inquiry .contact-line svg{width:24px;height:24px;flex:none}
@@ -499,6 +503,7 @@
           <span class="order-no" id="orderNo">ST-0000</span>
           <ul class="recap" id="recap"></ul>
           <div class="pay-note" id="payNote"></div>
+          <p class="notify-status" id="notifyStatus" role="status" aria-live="polite"></p>
         </div>
       </div>
 
@@ -636,8 +641,53 @@
   const recap = document.getElementById('recap');
   const payNote = document.getElementById('payNote');
   const orderNo = document.getElementById('orderNo');
+  const notifyStatus = document.getElementById('notifyStatus');
+
+  // Order alerts are emailed to the owner through FormSubmit (no server needed).
+  const OWNER_EMAIL = 'piabiancapresentacion.boy24@bicol-u.edu.ph';
 
   const peso = n => '₱' + n.toLocaleString('en-PH');
+
+  function notifyOwner(order) {
+    notifyStatus.textContent = 'Sending order alert to the store owner…';
+    notifyStatus.className = 'notify-status pending';
+    fetch('https://formsubmit.co/ajax/' + OWNER_EMAIL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: 'New Suman-sa-Tsokolit order ' + order.id,
+        _template: 'table',
+        _captcha: 'false',
+        'Order number': order.id,
+        'Customer name': order.name,
+        'Mobile number': order.phone,
+        'Email': order.email || 'Not provided',
+        'Item': order.kind + ' suman',
+        'Quantity': order.qty,
+        'Total': order.total,
+        'Receive': order.receive,
+        'Address': order.address || 'Pickup at stall',
+        'Time': order.when,
+        'Payment': order.payment,
+        'Notes': order.notes || 'None'
+      })
+    })
+      .then(async res => {
+        if (!res.ok) throw new Error('Request failed');
+        const result = await res.json().catch(() => ({}));
+        if (String(result.success) === 'false') {
+          notifyStatus.textContent = 'Order received. The email alert is waiting for a one-time activation from the store owner.';
+          notifyStatus.className = 'notify-status pending';
+          return;
+        }
+        notifyStatus.textContent = 'Order alert sent. The store owner has been notified by email.';
+        notifyStatus.className = 'notify-status ok';
+      })
+      .catch(() => {
+        notifyStatus.textContent = 'The automatic alert failed. Please message us on Messenger so we do not miss your order.';
+        notifyStatus.className = 'notify-status fail';
+      });
+  }
 
   function price() {
     return Number(document.querySelector('input[name="kind"]:checked').dataset.price);
@@ -701,11 +751,16 @@
     ].map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`).join('');
 
     payNote.innerHTML = '<strong>Payment instructions:</strong> ' + instructions[method] +
-      '<br><br><strong>Demo notice:</strong> this order is simulated. In the live store, a confirmation would be sent to ' +
-      (data.get('phone') || 'your mobile number') + '.';
+      '<br><br><strong>Demo notice:</strong> no payment is processed online. Your order details are sent to the store owner so they can confirm.';
 
     confirmation.classList.add('show');
     confirmation.scrollIntoView({behavior:'smooth', block:'center'});
+
+    notifyOwner({
+      id, name: data.get('name'), phone: data.get('phone'), email: data.get('email'),
+      kind, qty: q, total: peso(amount), receive,
+      address, when: data.get('when'), payment: method, notes: data.get('notes')
+    });
   });
 
   const inquiry = document.getElementById('inquiryForm');

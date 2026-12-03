@@ -30,6 +30,12 @@ EVIDENCE SCREENSHOTS
 3 - Payment Options.png .... the available payment methods
 4 - Inquiry Option.png ..... the inquiry/contact option
 
+ORDER ALERTS
+When a customer places an order, the order details are emailed to the store
+owner at piabiancapresentacion.boy24@bicol-u.edu.ph through FormSubmit.
+First-time setup: open the activation email from FormSubmit and click
+"Activate Form". After that, every new order is emailed automatically.
+
 NOTE
 This is a demonstration store for an academic project. Orders and payments are
-simulated: no data is sent to a server and no money is collected.
+simulated: no payment is collected.
